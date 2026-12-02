@@ -1,0 +1,24 @@
+{
+	"folders": [
+		{
+			"path": "../../../../../Scripting Projects/Java/CSC212"
+		},
+		{
+			"path": "../../../../../Scripting Projects/Java/CSC113"
+		},
+		{
+			"path": "../../../../../Scripting Projects/Java/CSC 111"
+		},
+		{
+			"path": ".."
+		}
+	],
+	"settings": {
+		"java.project.sourcePaths": [
+			"src",
+			"."
+		],
+		"java.project.referencedLibraries": [],
+		"java.debug.settings.onBuildFailureProceed": true
+	}
+}
