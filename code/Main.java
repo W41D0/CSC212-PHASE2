@@ -6,7 +6,7 @@ public class Main
     private static IRideSharingSystem system = new RideSharingSystem();
     private static Scanner input = new Scanner(System.in);
 
-    public static void main(String[] args)
+    public static void main(String[] args)//O(n*h + m*h + r*(p^2 + p*h)) loading, then the chosen option per loop
     {        
         //CSV loading
         int riders = system.loadRidersFromCSV("riders_100.csv");
@@ -62,7 +62,7 @@ public class Main
     //----------------------HELPER METHODS-------------------------
 
     // checks for error, then prints result
-    private static void printLoadResult(String label, int count)
+    private static void printLoadResult(String label, int count)//O(1)
     {
         if (count == -1)
             System.out.println(label + ": file could not be opened");
@@ -71,7 +71,7 @@ public class Main
     }
 
     // Prints the menu, numbered exactly as in the assignment
-    private static void printMenu()
+    private static void printMenu()//O(1)
     {
         System.out.println("\n===== Ride Sharing System =====");
         System.out.println("1. List all riders.");
@@ -91,7 +91,7 @@ public class Main
     }
 
     //prints lists
-    private static <T> void printList(LinkedList<T> list)
+    private static <T> void printList(LinkedList<T> list)//O(k) (k = list size)
     {
         if (list == null || list.empty()) 
         {
@@ -108,7 +108,7 @@ public class Main
     }
 
     // Convert user input to DateTime
-    public static IDateTime readDateTime(String text) 
+    public static IDateTime readDateTime(String text)//O(1)
     {
 
         String[] parts = text.split(" ", -1);
@@ -135,13 +135,13 @@ public class Main
     //----------OPTIONS-----------------------------------
 
     //1
-    private static void listAllRiders()
+    private static void listAllRiders()//O(n)
     {
         printList(system.getAllRiders());
     }
 
     //2
-    private static void findRiderById()
+    private static void findRiderById()//O(h)
     {
         System.out.print("Enter Rider ID: ");
         int riderId = Integer.parseInt(input.nextLine());
@@ -157,7 +157,7 @@ public class Main
     }
 
     //3
-    private static void searchRidersByCity()
+    private static void searchRidersByCity()//O(h + k)
     {
         System.out.print("Enter Home City: ");
         String homeCity = input.nextLine().trim();
@@ -166,13 +166,13 @@ public class Main
     }
 
     //4
-    private static void listRidesAlphabetically()
+    private static void listRidesAlphabetically()//O(r)
     {
         printList(system.getAllRidesAlphabetically());
     }
 
     //5
-    private static void showSchedule()
+    private static void showSchedule()//O(h + k) (k = rides in the schedule)
     {
         System.out.print("Driver or Rider? \ntype r or d: ");
         String typeInput = input.nextLine().trim();
@@ -210,7 +210,7 @@ public class Main
     }
 
     //6
-    private static void printIndexDetails()
+    private static void printIndexDetails()//O(n + m + r) (indexHeight visits every node)
     {
         for (IndexName i : IndexName.values())
         {
@@ -226,7 +226,7 @@ public class Main
     }
 
     //7
-    private static void addRider()
+    private static void addRider()//O(h)
     {
         System.out.print("Enter Rider ID: ");
         int id = Integer.parseInt(input.nextLine().trim());
@@ -256,7 +256,7 @@ public class Main
     }
 
     //8
-    private static void ridesInTimeRange()
+    private static void ridesInTimeRange()//O(h + k)
     {
         System.out.print("Type the starting time as MM/DD/YYYY HH:MM (Example: 01/09/2026 17:24): ");
         IDateTime from = readDateTime(input.nextLine().trim());
@@ -268,7 +268,7 @@ public class Main
     }
 
     //9
-    private static void findDriversWithVehicleType()
+    private static void findDriversWithVehicleType()//O(h + d*h) (d = drivers of that type)
     {
         //time slot ask
         System.out.print("Type the starting time as MM/DD/YYYY HH:MM (Example: 01/09/2026 17:24): ");
@@ -300,7 +300,7 @@ public class Main
     }
 
     //10
-    private static void addRide()
+    private static void addRide()//O(p^2 + p*h) (p = riders entered)
     {
         //ask which one
         System.out.print("1. Private. \n2. Shared \nPrivate or Shared?: ");
@@ -381,7 +381,7 @@ public class Main
     }
 
     //11
-    private static void cancelRide()
+    private static void cancelRide()//O(p*h)
     {
         System.out.print("Enter ride ID: ");
         int rideId = Integer.parseInt(input.nextLine().trim());
@@ -398,7 +398,7 @@ public class Main
     }
 
     //12
-    private static void removeRider()
+    private static void removeRider()//O(h + r*(h + p))
     {
         System.out.print("Enter rider ID: ");
         int riderId = Integer.parseInt(input.nextLine().trim());
