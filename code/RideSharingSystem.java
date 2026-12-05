@@ -142,7 +142,7 @@ public class RideSharingSystem implements IRideSharingSystem {
                         count++;
                 }
             } catch (IllegalArgumentException e) {
-                // bad line (bad number, date or time slot): skip it
+                // skip
             }
         }
         input.close();
@@ -202,10 +202,9 @@ public class RideSharingSystem implements IRideSharingSystem {
         }
     }
 
-    // detachRider: O(h + p)
-    // removeParticipantById on the ride's participants tree is O(p), and deleteRide
-    // is O(h)
-    // once the ride has no participants left.
+    // detachRider: O(h)
+    // removeParticipantById on the ride's participants tree is O(h), and deleteRide
+    // is O(h) once the ride has no participants left.
     private void detachRider(IRide ride, int riderId) {
         if (ride instanceof IPrivateRide) {
             deleteRide(ride);
@@ -292,12 +291,10 @@ public class RideSharingSystem implements IRideSharingSystem {
     // their shared rides, and shared rides left with no riders are deleted.
     // Deleted rides are removed from every index and schedule.
 
-    // removeRider: O(h + r * (h + p))
-    // h = height of the tree r = number of rides in the rider's schedule p =
-    // participants on a ride.
+    // removeRider: O(h + r * h)
+    // h = height of the tree, r = number of rides in the rider's schedule.
     // findKey, removeKey and the two removeFromIndex calls are O(h) each. inOrder()
-    // on the
-    // schedule is O(r). Each ride is handled by detachRider, which costs O(h + p).
+    // on the schedule is O(r). Each ride is handled by detachRider, which costs O(h).
     // Worst case h = n (unbalanced BST).
     public boolean removeRider(int riderId) {
         if (!ridersById.findKey(riderId)) {
