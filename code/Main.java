@@ -152,7 +152,7 @@ public class Main
             System.out.println("No rider found.");
         else
             System.out.println(rider);
-
+            
         System.out.println("Number of key comparisons: " + system.nbKeyCompRiderById(riderId));
     }
 
