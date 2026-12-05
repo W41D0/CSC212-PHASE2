@@ -413,19 +413,4 @@ public class Main
 
         System.out.println("Successfully removed Rider.");
     }
-
-    // 1. List all riders.
-    // 2. Search for a rider by ID, and show the number of key comparisons the search made.
-    // 3. Search for riders by home city.
-    // 4. List all rides alphabetically by pickup location.
-    // 5. Show the schedule of a rider or a driver (ask which, then the ID), in time order. Print the rides in the person's getSchedule() BST.
-    // 6. Show the size, the height, and the smallest possible height log₂(n + 1) of each of the nine indexes.
-    // 7. Add a rider.
-    // 8. List the rides whose pickup time falls in a given range.
-    // 9. Find the available drivers of a given vehicle type for a given time slot.
-    // 10. Add a ride (ask whether it's private or shared, then prompt accordingly).
-
-    // 11. Cancel a ride (ask for the ride ID).
-    // 12. Remove a rider (and cascade to their rides).
-    // 0. Exit the program.
 }
