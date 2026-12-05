@@ -2,21 +2,21 @@
 
 public class PrivateRide extends Ride implements IPrivateRide
 {
-    public PrivateRide(int rideId, String pickupLocation, String dropoffLocation, ITimeSlot timeSlot, IRider rider, IDriver driver)
+    private final IRider rider;
+
+    public PrivateRide(int rideId, String pickupLocation, String dropoffLocation, ITimeSlot timeSlot, IRider rider, IDriver driver)//O(1)
     {
         super(rideId, pickupLocation, dropoffLocation, timeSlot, driver);
-        // TODO
+        this.rider = rider;
     }
 
-    public IRider getRider()
+    public IRider getRider()//O(1)
     {
-        // TODO
-        return null;
+        return rider;
     }
 
-    public boolean hasRider(int riderId)
+    public boolean hasRider(int riderId)//O(1)
     {
-        // TODO
-        return false;
+        return riderId == rider.getId();
     }
 }

@@ -2,39 +2,36 @@
 
 public class SharedRide extends Ride implements ISharedRide
 {
-    public SharedRide(int rideId, String pickupLocation, String dropoffLocation, ITimeSlot timeSlot, IDriver driver)
+    private final IBST<Integer, IRider> participants;
+
+    public SharedRide(int rideId, String pickupLocation, String dropoffLocation, ITimeSlot timeSlot, IDriver driver)//O(1)
     {
         super(rideId, pickupLocation, dropoffLocation, timeSlot, driver);
-        // TODO
+        this.participants = new BST<Integer, IRider>();
     }
 
-    public boolean hasRider(int riderId)
+    public boolean hasRider(int riderId)//O(h) (h = height)
     {
-        // TODO
-        return false;
+        return participants.findKey(riderId);
     }
 
-    public LinkedList<IRider> getParticipants()
+    public LinkedList<IRider> getParticipants()//O(p) (p = participants)
     {
-        // TODO
-        return null;
+        return participants.inOrder();
     }
 
-    public boolean addParticipant(IRider rider)
+    public boolean addParticipant(IRider rider)//O(h) (h = height)
     {
-        // TODO
-        return false;
+        return participants.insert(rider.getId(), rider);
     }
 
-    public boolean removeParticipantById(int riderId)
+    public boolean removeParticipantById(int riderId)//O(h) (h = height)
     {
-        // TODO
-        return false;
+        return participants.removeKey(riderId);
     }
 
-    public boolean isEmpty()
+    public boolean isEmpty()//O(1)
     {
-        // TODO
-        return false;
+        return participants.empty();
     }
 }

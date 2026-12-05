@@ -1,0 +1,288 @@
+public class LinkedList<T> implements List<T>
+{
+    protected int size = 0;
+    protected Node<T> head;
+    protected Node<T> current;
+    protected Node<T> tail;
+
+    public LinkedList ()//O(1)
+    {
+        head = current = tail = null;
+    }
+
+    public boolean empty ()//O(1)
+    {
+        return head == null;
+    }
+
+    public boolean last () //O(1)
+    {
+        return current == tail;
+    }
+
+    public boolean full () //O(1)
+    {
+        return false;
+    }
+
+    public void findFirst () //O(1)
+    {
+        current = head;
+    }
+
+    public void findNext () //O(1)
+    {
+        if (current != null) current = current.next; 
+    }    
+
+    public void findPrevious () //O(1)
+    {
+        if (current != null) current = current.prev;
+    }
+    
+    public void findLast () //O(1)
+    {
+        current = tail;
+    }
+
+    public void findAt(int index)//O(n)
+    {
+        if (empty()) return;
+        
+        if (index <= 0)
+        {
+            current = head;
+            return;
+        }
+        
+        if (index >= size - 1)
+        {
+            current = tail;
+            return;
+        }
+        
+        current = head;
+        for (int i = 0; i < index; i++)
+        {
+            current = current.next;
+        }
+    }
+
+    public T retrieve () //O(1)
+    {
+        return current != null ? current.data : null;
+    }
+
+    public void update (T data) //O(1)
+    {
+        if (current != null) current.data = data;
+    }
+
+    public void insertHead(T data)//O(1)
+    {
+        Node<T> tmp = new Node<>(data);
+        if (empty())
+        {
+            head = tail = current = tmp;
+        }
+        else
+        {
+            tmp.next = head;
+            head.prev = tmp;
+            head = tmp;
+        }
+        size++;
+    }
+
+    public void insertTail(T data)//O(1)
+    {
+        Node<T> tmp = new Node<>(data);
+        if (empty())
+        {
+            head = tail = current = tmp;
+        }
+        else
+        {
+            tail.next = tmp;
+            tmp.prev = tail;
+            tail = tmp;
+        }
+        size++;
+    }
+
+    public void insert(T data)//O(1)
+    {
+        if (empty())
+        {
+            insertHead(data);
+            return;
+        }
+        Node<T> tmp = new Node<>(data);
+
+        tmp.next = current.next;
+        tmp.prev = current;
+
+        if (last())
+            tail = tmp;
+        else 
+            current.next.prev = tmp;
+
+        current.next = tmp;
+
+        findNext();
+        size++;
+    }
+
+    public void insertAt(T data, int index)//O(n)
+    {
+        if (empty() || index <= 0)
+        {
+            insertHead(data);
+            return;
+        }
+        
+        if (index >= size)
+        {
+            insertTail(data);
+            return;
+        }
+        
+        Node<T> tmp = head;
+        for (int i = 0; i < index - 1; i++)
+        {
+            tmp = tmp.next;
+        }
+        
+        Node<T> newNode = new Node<>(data);
+        
+        newNode.next = tmp.next;
+        newNode.prev = tmp;
+        
+        tmp.next.prev = newNode;
+        tmp.next = newNode;
+        
+        size++;
+    }
+
+    public void removeHead()//O(1)
+    {
+        if (empty()) return;
+        if (head == tail)
+        {
+            head = tail = current = null;
+        }
+        else
+        {
+            if (current == head) current = head.next;
+            head = head.next;
+            head.prev = null;
+        }
+        size--;
+    }
+
+    public void removeTail()//O(1)
+    {
+        if (empty()) return;
+        if (head == tail)
+        {
+            head = tail = current = null;
+        }
+        else
+        {
+            if (current == tail) current = tail.prev;
+            tail = tail.prev;
+            tail.next = null;
+        }
+        size--;
+    }
+
+    public void removeInfront()//O(1)
+    {
+        if (empty() || current == head) return;
+        
+        if (current.prev == head)
+        {
+            removeHead();
+            return;
+        }
+        
+        Node<T> toRemove = current.prev;
+        toRemove.prev.next = current;
+        current.prev = toRemove.prev;
+        size--;
+    }
+
+    public void removeBehind()//O(1)
+    {
+        if (empty() || current == tail) return;
+        
+        if (current.next == tail)
+        {
+            removeTail();
+            return;
+        }
+        
+        Node<T> toRemove = current.next;
+        current.next = toRemove.next;
+        toRemove.next.prev = current;
+        size--;
+    }
+
+    public void remove() //O(1)
+    {
+        if (empty()) return;
+        
+        if (current == head)
+        {
+            removeHead();
+            return;
+        }
+        if (current == tail)
+        {
+            removeTail();
+            return;
+        }
+        
+        current.prev.next = current.next;
+        current.next.prev = current.prev;
+        current = current.next;
+        size--;
+    }
+
+    public void removeAt(int index)//O(n)
+    {
+        if (empty()) return;
+        
+        if (index <= 0)
+        {
+            removeHead();
+            return;
+        }
+        
+        if (index >= size - 1)
+        {
+            removeTail();
+            return;
+        }
+        
+        Node<T> tmp = head;
+        for (int i = 0; i < index; i++)
+        {
+            tmp = tmp.next;
+        }
+        
+        if (current == tmp) 
+        {
+            current = tmp.next;
+        }
+
+        tmp.prev.next = tmp.next;
+        tmp.next.prev = tmp.prev;
+        size--;
+    }
+
+    public int size()//O(1)
+    {
+        return size;
+    }
+}
